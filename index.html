@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<!-- v1.1 -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東京大学 理I・理II 合格ロードマップ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #0F172A;
+    --bg2:      #1E293B;
+    --bg3:      #334155;
+    --text:     #E2E8F0;
+    --text2:    #94A3B8;
+    --math:     #3B82F6;
+    --eng:      #10B981;
+    --jpn:      #F59E0B;
+    --sci:      #8B5CF6;
+    --soc:      #EF4444;
+    --gold:     #F0B429;
+    --white:    #FFFFFF;
+    --border:   rgba(255,255,255,0.08);
+    --card:     rgba(30,41,59,0.8);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    font-size:15px;
+  }
+
+  /* ─── NAV ─── */
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(15,23,42,0.95);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    padding:0 1.5rem;
+    display:flex;align-items:center;gap:0;
+    overflow-x:auto;white-space:nowrap;
+  }
+  nav a{
+    color:var(--text2);text-decoration:none;
+    font-size:0.8rem;font-weight:500;
+    padding:1rem 0.9rem;
+    border-bottom:2px solid transparent;
+    transition:all .2s;
+  }
+  nav a:hover,nav a.active{color:var(--gold);border-bottom-color:var(--gold);}
+  nav .logo{
+    font-weight:900;font-size:0.85rem;
+    color:var(--gold);margin-right:1rem;
+    flex-shrink:0;
+  }
+
+  /* ─── HERO ─── */
+  .hero{
+    background:linear-gradient(135deg,#0F172A 0%,#1a2744 50%,#0F172A 100%);
+    padding:5rem 2rem 4rem;
+    text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 0%,rgba(240,180,41,0.08) 0%,transparent 70%);
+  }
+  .hero-badge{
+    display:inline-block;
+    background:rgba(240,180,41,0.15);
+    border:1px solid rgba(240,180,41,0.4);
+    color:var(--gold);
+    font-size:0.75rem;font-weight:700;
+    padding:.35rem 1rem;border-radius:99px;
+    margin-bottom:1.5rem;letter-spacing:.1em;
+  }
+  .hero h1{
+    font-size:clamp(1.8rem,5vw,3.2rem);
+    font-weight:900;line-height:1.2;
+    margin-bottom:.75rem;
+  }
+  .hero h1 span{color:var(--gold);}
+  .hero p{color:var(--text2);font-size:1rem;margin-bottom:2.5rem;}
+
+  .status-bars{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:.75rem;max-width:700px;margin:0 auto;
+  }
+  .bar-item{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:10px;padding:.75rem 1rem;text-align:left;
+  }
+  .bar-label{font-size:.75rem;color:var(--text2);margin-bottom:.4rem;font-weight:500;}
+  .bar-track{height:6px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:99px;transition:width 1s ease;}
+  .bar-note{font-size:.7rem;color:var(--text2);margin-top:.3rem;}
+
+  /* ─── SECTION COMMON ─── */
+  section{padding:4rem 1.5rem;}
+  .container{max-width:1100px;margin:0 auto;}
+  .section-title{
+    font-size:1.5rem;font-weight:900;
+    margin-bottom:.5rem;
+  }
+  .section-title span{color:var(--gold);}
+  .section-sub{color:var(--text2);font-size:.85rem;margin-bottom:2rem;}
+  .divider{height:1px;background:var(--border);margin:3rem 0;}
+
+  /* ─── TIMELINE ─── */
+  #timeline{background:var(--bg2);}
+  .timeline-outer{overflow-x:auto;padding-bottom:1rem;}
+  .timeline-grid{
+    display:grid;
+    grid-template-columns:repeat(14,minmax(72px,1fr));
+    gap:0;min-width:900px;
+  }
+  .tl-header{
+    display:grid;
+    grid-template-columns:repeat(14,minmax(72px,1fr));
+    gap:0;min-width:900px;margin-bottom:.5rem;
+  }
+  .tl-year{
+    text-align:center;font-size:.68rem;
+    color:var(--text2);padding:.3rem 0;
+    border-right:1px solid var(--border);
+  }
+  .tl-year:last-child{border-right:none;}
+  .tl-node{
+    display:flex;flex-direction:column;align-items:center;
+    padding:.5rem .25rem;
+    border-right:1px solid var(--border);
+    border-top:1px solid var(--border);
+    position:relative;transition:background .2s;
+  }
+  .tl-node:last-child{border-right:none;}
+  .tl-node:hover{background:rgba(255,255,255,0.04);}
+  .tl-grade{font-size:.75rem;font-weight:700;margin-bottom:.3rem;}
+  .tl-dot{
+    width:10px;height:10px;border-radius:50%;
+    margin:.2rem auto;transition:transform .2s;
+  }
+  .tl-node:hover .tl-dot{transform:scale(1.4);}
+  .tl-event{font-size:.6rem;color:var(--text2);text-align:center;line-height:1.3;margin-top:.2rem;}
+  .tl-node.current{background:rgba(240,180,41,0.08);border-top:2px solid var(--gold);}
+  .tl-node.current .tl-grade{color:var(--gold);}
+  .tl-node.goal{background:rgba(240,180,41,0.05);}
+
+  .phase-bar{
+    display:grid;
+    grid-template-columns:repeat(14,minmax(72px,1fr));
+    min-width:900px;margin-top:.25rem;
+  }
+  .phase-seg{
+    text-align:center;font-size:.6rem;font-weight:700;
+    padding:.3rem .1rem;letter-spacing:.05em;
+  }
+
+  /* ─── SUMMARY TABLE ─── */
+  .summary-table-wrap{overflow-x:auto;}
+  .summary-table{
+    width:100%;border-collapse:collapse;min-width:700px;
+    font-size:.8rem;
+  }
+  .summary-table th{
+    background:var(--bg3);color:var(--text2);
+    font-weight:700;font-size:.72rem;letter-spacing:.05em;
+    padding:.6rem .8rem;text-align:left;
+    position:sticky;top:0;
+  }
+  .summary-table td{
+    padding:.55rem .8rem;
+    border-bottom:1px solid var(--border);
+    vertical-align:middle;
+  }
+  .summary-table tr:hover td{background:rgba(255,255,255,0.03);}
+  .summary-table tr.current-row td{background:rgba(240,180,41,0.06);}
+  .summary-table tr.current-row td:first-child{
+    border-left:3px solid var(--gold);
+  }
+  .tag{
+    display:inline-block;
+    font-size:.65rem;font-weight:700;
+    padding:.15rem .5rem;border-radius:4px;
+    white-space:nowrap;
+  }
+  .tag.math{background:rgba(59,130,246,.2);color:var(--math);}
+  .tag.eng{background:rgba(16,185,129,.2);color:var(--eng);}
+  .tag.jpn{background:rgba(245,158,11,.2);color:var(--jpn);}
+  .tag.goal{background:rgba(240,180,41,.2);color:var(--gold);font-size:.7rem;}
+
+  /* ─── CERT LADDER ─── */
+  #certs{background:var(--bg2);}
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+  .cert-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:1.5rem;
+  }
+  .cert-card h3{
+    font-size:.85rem;font-weight:700;margin-bottom:1rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--border);
+  }
+  .cert-steps{display:flex;flex-direction:column;gap:.4rem;}
+  .cert-step{
+    display:flex;align-items:center;gap:.75rem;
+    padding:.45rem .75rem;border-radius:8px;
+    transition:background .2s;
+  }
+  .cert-step:hover{background:rgba(255,255,255,0.04);}
+  .cert-step .level{
+    font-size:.7rem;font-weight:700;
+    width:52px;text-align:center;
+    padding:.2rem .3rem;border-radius:5px;flex-shrink:0;
+  }
+  .cert-step .when{color:var(--text2);font-size:.72rem;flex:1;}
+  .cert-step .label{font-size:.72rem;color:var(--text2);}
+  .cert-step.done{opacity:.5;}
+  .cert-step.now{background:rgba(240,180,41,0.1);}
+  .cert-step.now .level{color:var(--gold);border:1px solid rgba(240,180,41,.5);}
+  .cert-arrow{
+    text-align:center;color:var(--text2);font-size:.75rem;
+    padding:.1rem 0;
+  }
+
+  /* ─── PHASES ─── */
+  .phase-tabs{
+    display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;
+  }
+  .tab-btn{
+    background:var(--bg3);border:1px solid var(--border);
+    color:var(--text2);font-size:.8rem;font-weight:700;
+    padding:.5rem 1.1rem;border-radius:8px;cursor:pointer;
+    transition:all .2s;font-family:inherit;
+  }
+  .tab-btn:hover{border-color:var(--gold);color:var(--gold);}
+  .tab-btn.active{background:var(--gold);border-color:var(--gold);color:#000;}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  .phase-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:1.75rem;
+  }
+  .phase-goal-box{
+    background:rgba(240,180,41,0.06);
+    border:1px solid rgba(240,180,41,0.2);
+    border-radius:10px;padding:1rem 1.25rem;
+    margin-bottom:1.5rem;
+  }
+  .phase-goal-box h3{
+    font-size:.8rem;color:var(--gold);font-weight:700;
+    margin-bottom:.6rem;letter-spacing:.05em;
+  }
+  .phase-goal-box ul{list-style:none;display:flex;flex-direction:column;gap:.3rem;}
+  .phase-goal-box li{font-size:.82rem;padding-left:1.2em;position:relative;}
+  .phase-goal-box li::before{content:'✓';position:absolute;left:0;color:var(--gold);}
+
+  .subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+  .subj-card{
+    border:1px solid var(--border);border-radius:10px;
+    padding:1rem 1.1rem;
+  }
+  .subj-card h4{
+    font-size:.78rem;font-weight:700;margin-bottom:.75rem;
+    display:flex;align-items:center;gap:.4rem;
+  }
+  .subj-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .subj-card table{width:100%;border-collapse:collapse;font-size:.75rem;}
+  .subj-card td{padding:.3rem 0;vertical-align:top;}
+  .subj-card td:first-child{color:var(--text2);width:40%;padding-right:.5rem;}
+  .subj-card td .cert-badge{
+    display:inline-block;
+    font-size:.65rem;font-weight:700;
+    background:rgba(240,180,41,.2);color:var(--gold);
+    padding:.1rem .4rem;border-radius:4px;margin-left:.3rem;
+  }
+  .papa-note{
+    background:rgba(59,130,246,0.06);
+    border-left:3px solid var(--math);
+    border-radius:0 8px 8px 0;
+    padding:.75rem 1rem;margin-top:1rem;
+    font-size:.78rem;color:var(--text2);
+    line-height:1.6;
+  }
+  .papa-note strong{color:var(--math);}
+
+  /* ─── YOKKAICHI ─── */
+  #yokkaichi{background:var(--bg2);}
+  .yokkaichi-header{
+    background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(59,130,246,.1));
+    border:1px solid rgba(16,185,129,.25);
+    border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;
+    text-align:center;
+  }
+  .yokkaichi-header h2{
+    font-size:1.3rem;font-weight:900;color:var(--eng);margin-bottom:.4rem;
+  }
+  .yokkaichi-header p{color:var(--text2);font-size:.82rem;}
+  .schedule-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1rem;
+  }
+  .schedule-item{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:10px;padding:1rem;
+    display:flex;gap:.75rem;align-items:flex-start;
+  }
+  .schedule-time{
+    background:rgba(16,185,129,.15);color:var(--eng);
+    font-size:.68rem;font-weight:700;
+    padding:.25rem .5rem;border-radius:6px;
+    white-space:nowrap;flex-shrink:0;margin-top:.1rem;
+  }
+  .schedule-text{font-size:.78rem;line-height:1.5;}
+  .schedule-text strong{display:block;margin-bottom:.15rem;}
+  .alert-box{
+    background:rgba(245,158,11,.08);
+    border:1px solid rgba(245,158,11,.25);
+    border-radius:10px;padding:1rem 1.25rem;
+    margin-top:1.5rem;font-size:.8rem;
+    display:flex;gap:.75rem;align-items:flex-start;
+  }
+  .alert-icon{font-size:1.1rem;flex-shrink:0;}
+
+  /* ─── EXAM SPECS ─── */
+  .exam-intro{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;
+  }
+  .ratio-bar{
+    display:flex;height:32px;border-radius:8px;overflow:hidden;
+    margin:1rem 0;font-size:.75rem;font-weight:700;
+  }
+  .ratio-seg{
+    display:flex;align-items:center;justify-content:center;
+  }
+  .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;}
+  .score-item{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:10px;padding:.85rem 1rem;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .score-label{font-size:.8rem;}
+  .score-val{
+    font-size:.85rem;font-weight:700;color:var(--gold);
+  }
+
+  /* ─── MATERIALS ─── */
+  .mat-tabs{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+  .mat-tab{
+    background:var(--bg3);border:1px solid var(--border);
+    color:var(--text2);font-size:.78rem;font-weight:700;
+    padding:.4rem .9rem;border-radius:6px;cursor:pointer;
+    transition:all .2s;font-family:inherit;
+  }
+  .mat-tab.active{background:var(--bg3);border-color:var(--sci);color:var(--sci);}
+  .mat-panel{display:none;}
+  .mat-panel.active{display:block;}
+  .mat-table{width:100%;border-collapse:collapse;font-size:.78rem;}
+  .mat-table th{
+    background:var(--bg3);color:var(--text2);
+    font-size:.7rem;font-weight:700;padding:.5rem .75rem;text-align:left;
+  }
+  .mat-table td{padding:.5rem .75rem;border-bottom:1px solid var(--border);}
+  .mat-table tr:hover td{background:rgba(255,255,255,0.02);}
+
+  /* ─── PAPA ─── */
+  #papa{background:var(--bg2);}
+  .papa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
+  .papa-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:1.25rem;
+  }
+  .papa-card .num{
+    font-size:2rem;font-weight:900;color:var(--gold);
+    opacity:.3;line-height:1;margin-bottom:.5rem;
+  }
+  .papa-card h3{font-size:.85rem;font-weight:700;margin-bottom:.5rem;}
+  .papa-card p{font-size:.78rem;color:var(--text2);line-height:1.6;}
+
+  .ng-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-top:1.5rem;}
+  .ng-card{
+    background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);
+    border-radius:10px;padding:1rem;
+  }
+  .ng-card .ng-label{
+    font-size:.68rem;font-weight:700;color:var(--soc);
+    letter-spacing:.05em;margin-bottom:.4rem;
+  }
+  .ng-card p{font-size:.76rem;color:var(--text2);line-height:1.5;}
+
+  /* ─── FOOTER ─── */
+  footer{
+    background:var(--bg);
+    border-top:1px solid var(--border);
+    padding:2rem 1.5rem;text-align:center;
+    color:var(--text2);font-size:.75rem;
+  }
+  footer .footer-msg{
+    font-size:.85rem;color:var(--text);
+    font-weight:700;margin-bottom:.5rem;
+  }
+
+  /* ─── UTILITY ─── */
+  .text-gold{color:var(--gold);}
+  .text-math{color:var(--math);}
+  .text-eng{color:var(--eng);}
+  .text-sm{font-size:.78rem;color:var(--text2);}
+  .mt1{margin-top:.5rem;} .mt2{margin-top:1rem;} .mt3{margin-top:1.5rem;}
+
+  @media(max-width:600px){
+    .hero{padding:3rem 1rem 2.5rem;}
+    section{padding:2.5rem 1rem;}
+    .section-title{font-size:1.2rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">東大 ROAD</span>
+  <a href="#hero">TOP</a>
+  <a href="#timeline">タイムライン</a>
+  <a href="#summary">年次表</a>
+  <a href="#certs">検定</a>
+  <a href="#phases">フェーズ詳細</a>
+  <a href="#yokkaichi">四日市高校</a>
+  <a href="#exam">東大入試</a>
+  <a href="#materials">教材</a>
+  <a href="#papa">パパへ</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-badge">2026年6月 作成 ／ 14年計画</div>
+    <h1>東京大学 <span>理I・理II</span><br>合格ロードマップ</h1>
+    <p>公立中高ルート ／ 四日市高校 国際科学科 経由 ／ 2037年2月 合格</p>
+
+    <div class="status-bars">
+      <div class="bar-item">
+        <div class="bar-label">算数・数学</div>
+        <div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--math)"></div></div>
+        <div class="bar-note">小4修了（2年先取り！）</div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label">英語</div>
+        <div class="bar-track"><div class="bar-fill" style="width:4%;background:var(--eng)"></div></div>
+        <div class="bar-note">タブレットで基礎のみ</div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label">国語</div>
+        <div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--jpn)"></div></div>
+        <div class="bar-note">小2学年相応</div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label">理科・社会</div>
+        <div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--sci)"></div></div>
+        <div class="bar-note">AIクイズで多ジャンル接触済み</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-title">14年 <span>全体タイムライン</span></div>
+    <div class="section-sub">2026年6月スタート → 2037年2月 東大合格</div>
+
+    <div class="timeline-outer">
+      <div class="tl-header">
+        <div class="tl-year">2026</div><div class="tl-year">2027</div>
+        <div class="tl-year">2028</div><div class="tl-year">2029</div>
+        <div class="tl-year">2030</div><div class="tl-year">2031</div>
+        <div class="tl-year">2032</div><div class="tl-year">2033</div>
+        <div class="tl-year">2034</div><div class="tl-year">2035</div>
+        <div class="tl-year">2036</div><div class="tl-year">2037</div>
+        <div class="tl-year">——</div><div class="tl-year">——</div>
+      </div>
+
+      <div class="timeline-grid">
+        <!-- 小2 (current) -->
+        <div class="tl-node current">
+          <div class="tl-grade text-gold">小2</div>
+          <div class="tl-dot" style="background:var(--gold);box-shadow:0 0 6px var(--gold)"></div>
+          <div class="tl-event">算数8級<br>今ここ！</div>
+        </div>
+        <!-- 小3 -->
+        <div class="tl-node">
+          <div class="tl-grade">小3</div>
+          <div class="tl-dot" style="background:var(--math)"></div>
+          <div class="tl-event">算数<br>5級</div>
+        </div>
+        <!-- 小4 -->
+        <div class="tl-node">
+          <div class="tl-grade">小4</div>
+          <div class="tl-dot" style="background:var(--eng)"></div>
+          <div class="tl-event">英検<br>5級</div>
+        </div>
+        <!-- 小5 -->
+        <div class="tl-node">
+          <div class="tl-grade">小5</div>
+          <div class="tl-dot" style="background:var(--math)"></div>
+          <div class="tl-event">数学4級<br>英検4級</div>
+        </div>
+        <!-- 小6 -->
+        <div class="tl-node">
+          <div class="tl-grade">小6</div>
+          <div class="tl-dot" style="background:var(--math)"></div>
+          <div class="tl-event">数学3級<br>中数完了</div>
+        </div>
+        <!-- 中1 -->
+        <div class="tl-node">
+          <div class="tl-grade">中1</div>
+          <div class="tl-dot" style="background:var(--sci)"></div>
+          <div class="tl-event">数学準2<br>英検準2</div>
+        </div>
+        <!-- 中2 -->
+        <div class="tl-node">
+          <div class="tl-grade">中2</div>
+          <div class="tl-dot" style="background:var(--math)"></div>
+          <div class="tl-event">数学2級<br>英検2級</div>
+        </div>
+        <!-- 中3 -->
+        <div class="tl-node">
+          <div class="tl-grade">中3</div>
+          <div class="tl-dot" style="background:var(--eng)"></div>
+          <div class="tl-event">数学準1<br>高受験★</div>
+        </div>
+        <!-- 高1 -->
+        <div class="tl-node">
+          <div class="tl-grade">高1</div>
+          <div class="tl-dot" style="background:var(--sci)"></div>
+          <div class="tl-event">英検準1<br>数III完成</div>
+        </div>
+        <!-- 高2 -->
+        <div class="tl-node">
+          <div class="tl-grade">高2</div>
+          <div class="tl-dot" style="background:var(--math)"></div>
+          <div class="tl-event">東大過去問<br>開始</div>
+        </div>
+        <!-- 高3 -->
+        <div class="tl-node">
+          <div class="tl-grade">高3</div>
+          <div class="tl-dot" style="background:var(--gold)"></div>
+          <div class="tl-event">全科目<br>仕上げ</div>
+        </div>
+        <!-- 入試 -->
+        <div class="tl-node goal" style="border:1px solid rgba(240,180,41,.3);">
+          <div class="tl-grade" style="color:var(--gold)">入試</div>
+          <div class="tl-dot" style="background:var(--gold);box-shadow:0 0 10px var(--gold)"></div>
+          <div class="tl-event" style="color:var(--gold);font-weight:700">東大<br>合格★</div>
+        </div>
+        <div class="tl-node" style="border:none;"></div>
+        <div class="tl-node" style="border:none;"></div>
+      </div>
+
+      <div class="phase-bar">
+        <div class="phase-seg" style="grid-column:span 2;background:rgba(59,130,246,.1);color:var(--math);">Ph.1 基礎加速</div>
+        <div class="phase-seg" style="grid-column:span 2;background:rgba(16,185,129,.1);color:var(--eng);">Ph.2 橋渡し</div>
+        <div class="phase-seg" style="grid-column:span 2;background:rgba(139,92,246,.1);color:var(--sci);">Ph.3 高数突入</div>
+        <div class="phase-seg" style="grid-column:span 2;background:rgba(239,68,68,.1);color:var(--soc);">Ph.4 先取り完成</div>
+        <div class="phase-seg" style="grid-column:span 3;background:rgba(240,180,41,.1);color:var(--gold);">Ph.5 東大対策</div>
+        <div class="phase-seg" style="grid-column:span 1;background:rgba(240,180,41,.2);color:var(--gold);">★</div>
+        <div class="phase-seg" style="grid-column:span 2;"></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--gold);display:inline-block;"></span>
+        <span style="color:var(--text2);">現在地 / 目標</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--math);display:inline-block;"></span>
+        <span style="color:var(--text2);">数学マイルストーン</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--eng);display:inline-block;"></span>
+        <span style="color:var(--text2);">英語マイルストーン</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--sci);display:inline-block;"></span>
+        <span style="color:var(--text2);">複合マイルストーン</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY TABLE -->
+<section id="summary">
+  <div class="container">
+    <div class="section-title">年次 <span>サマリー</span></div>
+    <div class="section-sub">全14年間の学習目標・検定目標を一覧で確認</div>
+    <div class="summary-table-wrap">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>学年</th><th>西暦</th><th>数学レベル</th><th>英語</th><th>国語</th><th>検定マイルストーン</th><th>年間最重要目標</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="current-row">
+            <td><strong>小2</strong> <span class="tag goal">今ここ</span></td>
+            <td>2026</td>
+            <td><span class="tag math">小4→小5</span></td>
+            <td>超基礎</td><td>小2</td>
+            <td><span class="tag math">算数8級</span> 漢検9級</td>
+            <td>算数8級合格・フォニックス開始</td>
+          </tr>
+          <tr>
+            <td><strong>小3</strong></td><td>2027</td>
+            <td><span class="tag math">小6修了</span></td>
+            <td>基礎語彙</td><td>小3</td>
+            <td><span class="tag math">算数5級</span> 漢検8→7</td>
+            <td>小学算数 完全終了</td>
+          </tr>
+          <tr>
+            <td><strong>小4</strong></td><td>2028</td>
+            <td><span class="tag math">中1数学</span></td>
+            <td><span class="tag eng">英検5級</span></td><td>小4</td>
+            <td><span class="tag math">数学5級</span> <span class="tag eng">英検5級</span></td>
+            <td>英検5級・数検5級</td>
+          </tr>
+          <tr>
+            <td><strong>小5</strong></td><td>2029</td>
+            <td><span class="tag math">中2数学</span></td>
+            <td><span class="tag eng">英検4級</span></td><td>小5</td>
+            <td><span class="tag math">数学4級</span> <span class="tag eng">英検4級</span></td>
+            <td>数検4・英検4 ダブル合格</td>
+          </tr>
+          <tr>
+            <td><strong>小6</strong></td><td>2030</td>
+            <td><span class="tag math">中3修了</span></td>
+            <td>英検3級</td><td>小6</td>
+            <td><span class="tag math">数学3級</span> 英検3級 漢検4</td>
+            <td>中学数学 完全終了</td>
+          </tr>
+          <tr>
+            <td><strong>中1</strong></td><td>2031</td>
+            <td><span class="tag math">高数I・A</span></td>
+            <td><span class="tag eng">英検準2</span></td><td>中1</td>
+            <td><span class="tag math">数学準2</span> <span class="tag eng">英検準2</span></td>
+            <td>高校数学突入・準2ダブル</td>
+          </tr>
+          <tr>
+            <td><strong>中2</strong></td><td>2032</td>
+            <td><span class="tag math">高数II・B</span></td>
+            <td><span class="tag eng">英検2級</span></td><td>中2</td>
+            <td><span class="tag math">数学2級</span> <span class="tag eng">英検2級</span></td>
+            <td>2級ダブル合格・高校先取り</td>
+          </tr>
+          <tr>
+            <td><strong>中3</strong></td><td>2033</td>
+            <td><span class="tag math">数IIIへ</span></td>
+            <td>準1準備</td><td>古典入門</td>
+            <td><span class="tag math">数学準1</span></td>
+            <td><span class="tag goal">四日市高校 国際科学科 合格</span></td>
+          </tr>
+          <tr>
+            <td><strong>高1</strong></td><td>2034</td>
+            <td><span class="tag math">数III完成</span></td>
+            <td><span class="tag eng">英検準1</span></td><td>古典完成</td>
+            <td><span class="tag eng">英検準1級</span></td>
+            <td>全科目 高校範囲 完成</td>
+          </tr>
+          <tr>
+            <td><strong>高2</strong></td><td>2035</td>
+            <td>東大演習</td>
+            <td>英検1挑戦</td><td>東大形式</td>
+            <td>数学1級 挑戦</td>
+            <td>東大過去問開始・A判定圏内へ</td>
+          </tr>
+          <tr>
+            <td><strong>高3</strong></td><td>2036-37</td>
+            <td>東大完成</td><td>東大完成</td><td>東大完成</td>
+            <td>—</td>
+            <td><span class="tag goal">東京大学 理I・理II 合格</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CERT LADDER -->
+<section id="certs" style="background:var(--bg2);">
+  <div class="container">
+    <div class="section-title">検定 <span>レベルアップ</span> ロードマップ</div>
+    <div class="section-sub">3つの検定を並行して進める。レベルアップがモチベーションになる</div>
+
+    <div class="cert-grid">
+      <!-- 数学 -->
+      <div class="cert-card" style="border-color:rgba(59,130,246,.3);">
+        <h3 style="color:var(--math)">算数・数学検定</h3>
+        <div class="cert-steps">
+          <div class="cert-step now">
+            <div class="level" style="background:rgba(59,130,246,.2);color:var(--math)">算数8級</div>
+            <div class="when">小2夏（2026）</div>
+            <div class="label">小4相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(59,130,246,.1);color:var(--math)">算数7級</div>
+            <div class="when">小3春（2027）</div>
+            <div class="label">小5相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(59,130,246,.1);color:var(--math)">算数6級</div>
+            <div class="when">小3夏（2027）</div>
+            <div class="label">小6相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(59,130,246,.1);color:var(--math)">算数5級</div>
+            <div class="when">小3冬（2027）</div>
+            <div class="label">小学校修了</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(59,130,246,.1);color:var(--math)">数学4級</div>
+            <div class="when">小5春（2029）</div>
+            <div class="label">中2相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(59,130,246,.1);color:var(--math)">数学3級</div>
+            <div class="when">小6春（2030）</div>
+            <div class="label">中3相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(59,130,246,.1);color:var(--math)">数学準2級</div>
+            <div class="when">中1冬（2031）</div>
+            <div class="label">高1相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(59,130,246,.1);color:var(--math)">数学2級</div>
+            <div class="when">中2冬（2032）</div>
+            <div class="label">高2相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(59,130,246,.1);color:var(--math)">数学準1級</div>
+            <div class="when">中3秋（2033）</div>
+            <div class="label">高3相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(240,180,41,.2);color:var(--gold)">数学1級</div>
+            <div class="when">高2（2035）</div>
+            <div class="label">大学相当 挑戦</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 英検 -->
+      <div class="cert-card" style="border-color:rgba(16,185,129,.3);">
+        <h3 style="color:var(--eng)">英語検定（英検）</h3>
+        <div class="cert-steps">
+          <div class="cert-step">
+            <div class="level" style="background:rgba(16,185,129,.1);color:var(--eng)">5級</div>
+            <div class="when">小4夏（2028）</div>
+            <div class="label">中1相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(16,185,129,.1);color:var(--eng)">4級</div>
+            <div class="when">小5春（2029）</div>
+            <div class="label">中2相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(16,185,129,.1);color:var(--eng)">3級</div>
+            <div class="when">小6春（2030）</div>
+            <div class="label">中3相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(16,185,129,.1);color:var(--eng)">準2級</div>
+            <div class="when">中1冬（2031）</div>
+            <div class="label">高1相当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(16,185,129,.1);color:var(--eng)">2級</div>
+            <div class="when">中2冬（2032）</div>
+            <div class="label">高校卒業</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(16,185,129,.1);color:var(--eng)">準1級</div>
+            <div class="when">高1末（2034）</div>
+            <div class="label">大学中級</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(240,180,41,.2);color:var(--gold)">1級</div>
+            <div class="when">高2〜高3</div>
+            <div class="label">大学上級 挑戦</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 漢検 -->
+      <div class="cert-card" style="border-color:rgba(245,158,11,.3);">
+        <h3 style="color:var(--jpn)">漢字検定</h3>
+        <div class="cert-steps">
+          <div class="cert-step now">
+            <div class="level" style="background:rgba(245,158,11,.15);color:var(--jpn)">10→9級</div>
+            <div class="when">小2（2026）</div>
+            <div class="label">小1〜2配当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(245,158,11,.1);color:var(--jpn)">8→7級</div>
+            <div class="when">小3（2027）</div>
+            <div class="label">小3〜4配当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(245,158,11,.1);color:var(--jpn)">6→5級</div>
+            <div class="when">小4〜5（2028-29）</div>
+            <div class="label">小5〜6配当</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(245,158,11,.1);color:var(--jpn)">4→3級</div>
+            <div class="when">小6〜中1（2030-31）</div>
+            <div class="label">中学前半</div>
+          </div>
+          <div class="cert-arrow">↓</div>
+          <div class="cert-step">
+            <div class="level" style="background:rgba(245,158,11,.1);color:var(--jpn)">準2→2級</div>
+            <div class="when">中2〜中3（2032-33）</div>
+            <div class="label">高校配当</div>
+          </div>
+        </div>
+        <div class="papa-note mt2">
+          <strong>漢字の重要性：</strong><br>
+          漢検は東大の現代文・古文に直結する。語彙力は国語だけでなく理科・社会の教科書理解にも効く。コツコツ継続が最強。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASES -->
+<section id="phases">
+  <div class="container">
+    <div class="section-title">フェーズ別 <span>詳細計画</span></div>
+    <div class="section-sub">各フェーズをタブで切り替えて確認</div>
+
+    <div class="phase-tabs">
+      <button class="tab-btn active" onclick="switchTab('phase','p1',this)">Ph.1 小2〜小3</button>
+      <button class="tab-btn" onclick="switchTab('phase','p2',this)">Ph.2 小4〜小5</button>
+      <button class="tab-btn" onclick="switchTab('phase','p3',this)">Ph.3 小6〜中1</button>
+      <button class="tab-btn" onclick="switchTab('phase','p4',this)">Ph.4 中2〜中3</button>
+      <button class="tab-btn" onclick="switchTab('phase','p5',this)">Ph.5 高1〜高3</button>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="tab-panel phase active" id="p1">
+      <div class="phase-card">
+        <div class="phase-goal-box">
+          <h3>Ph.1 基礎固めと先取り加速（2026.6〜2028.3）</h3>
+          <ul>
+            <li>算数：小学校全範囲 完了（小3末）</li>
+            <li>英語：フォニックス完成 ＋ 基本語彙500語</li>
+            <li>国語：学年+1年レベル ＋ 良質な読書習慣</li>
+            <li>理科：NHK for School＋自宅実験で好奇心を育てる</li>
+          </ul>
+        </div>
+        <div class="subject-grid">
+          <div class="subj-card" style="border-color:rgba(59,130,246,.3)">
+            <h4><span class="subj-dot" style="background:var(--math)"></span>算数</h4>
+            <table>
+              <tr><td>2026年7月</td><td>算数検定8級 受験<span class="cert-badge">8級</span></td></tr>
+              <tr><td>2026年秋〜冬</td><td>スタディサプリで小5内容 先取り → 7級</td></tr>
+              <tr><td>2027年4〜8月</td><td>小6内容（速さ・比・割合・図形）→<span class="cert-badge">6級</span></td></tr>
+              <tr><td>2027年9〜3月</td><td>小学算数 総仕上げ → <span class="cert-badge">5級</span></td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(16,185,129,.3)">
+            <h4><span class="subj-dot" style="background:var(--eng)"></span>英語</h4>
+            <table>
+              <tr><td>2026年7月〜</td><td>Oxford Phonics World でフォニックス完全習得</td></tr>
+              <tr><td>2026年秋〜</td><td>Dolch サイトワード200語・ORT Level 1〜2</td></tr>
+              <tr><td>2027年4月〜</td><td>基本単語500語・be動詞/一般動詞・ORT 3〜4</td></tr>
+              <tr><td>2027年通年</td><td>英語で日記1〜2文（添削不要・量優先）</td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(245,158,11,.3)">
+            <h4><span class="subj-dot" style="background:var(--jpn)"></span>国語</h4>
+            <table>
+              <tr><td>毎日</td><td>読書15分（科学絵本・伝記・図鑑）</td></tr>
+              <tr><td>毎日</td><td>音読3分（教科書＋好きな本）</td></tr>
+              <tr><td>週1回</td><td>3文以上の作文</td></tr>
+              <tr><td>検定</td><td><span class="cert-badge">漢検9級</span> → <span class="cert-badge">8級</span></td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(139,92,246,.3)">
+            <h4><span class="subj-dot" style="background:var(--sci)"></span>理科・社会</h4>
+            <table>
+              <tr><td>毎日</td><td>AIクイズ継続（今の習慣を絶対維持）</td></tr>
+              <tr><td>週2〜3回</td><td>NHK for School（ふしぎエンドレス等）</td></tr>
+              <tr><td>月1回</td><td>自宅実験（重曹＋酢・磁石・電池など）</td></tr>
+              <tr><td>常時</td><td>科学図鑑を家に常備</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="papa-note mt3">
+          <strong>塾講師パパへ：</strong>
+          「8÷4=2、なんで？」を自分の言葉で説明できるまで繰り返す。
+          英語は「言えた！」の成功体験を積ませる。採点・減点より達成感優先。
+          好奇心旺盛な子は「科学ものの本」が最強の国語教材。知識欲と読解力を同時に育てる。
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="tab-panel phase" id="p2">
+      <div class="phase-card">
+        <div class="phase-goal-box">
+          <h3>Ph.2 算数→数学の橋渡し・英語体系化（2028.4〜2030.3）</h3>
+          <ul>
+            <li>数学：中学数学 代数分野（連立方程式まで）習得</li>
+            <li>英語：英検4級 合格・英語で「考える」感覚を育てる</li>
+            <li>国語：小6〜中1レベル ＋ 説明文読解力</li>
+            <li>理科：スタディサプリで中学理科 先取り開始</li>
+          </ul>
+        </div>
+        <div class="subject-grid">
+          <div class="subj-card" style="border-color:rgba(59,130,246,.3)">
+            <h4><span class="subj-dot" style="background:var(--math)"></span>数学</h4>
+            <table>
+              <tr><td>小4（2028）</td><td>正負の数・文字式・一次方程式・合同条件 → <span class="cert-badge">5級</span></td></tr>
+              <tr><td>小5（2029）</td><td>連立方程式・一次関数・相似概念・場合の数 → <span class="cert-badge">4級</span></td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(16,185,129,.3)">
+            <h4><span class="subj-dot" style="background:var(--eng)"></span>英語</h4>
+            <table>
+              <tr><td>小4（2028）</td><td>過去形・進行形・YL0.8〜1.5多読・日記3〜5文 → <span class="cert-badge">英検5級</span></td></tr>
+              <tr><td>小5（2029）</td><td>助動詞・疑問詞・YL1.5〜2.5多読・Because〜の文 → <span class="cert-badge">英検4級</span></td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(245,158,11,.3)">
+            <h4><span class="subj-dot" style="background:var(--jpn)"></span>国語</h4>
+            <table>
+              <tr><td>漢字</td><td><span class="cert-badge">漢検7級</span> → <span class="cert-badge">6級</span></td></tr>
+              <tr><td>読書</td><td>科学ノンフィクション・歴史・SF（年間50冊目標）</td></tr>
+              <tr><td>訓練</td><td>読んだ本を200字でまとめる要約練習</td></tr>
+              <tr><td>読解</td><td>中学受験の説明文問題を素材に使用</td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(139,92,246,.3)">
+            <h4><span class="subj-dot" style="background:var(--sci)"></span>理科・社会</h4>
+            <table>
+              <tr><td>理科</td><td>スタディサプリで中学理科先取り（光・音・力から）</td></tr>
+              <tr><td>理科</td><td>「なぜ？」ノート：気になった現象を自分で調べて記録</td></tr>
+              <tr><td>社会</td><td>地図帳で週1国調べ ／ マンガ日本の歴史で通史把握</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="papa-note mt3">
+          <strong>塾講師パパへ：</strong>
+          「計算が速い」≠「数学ができる」。小4からは証明・論述の練習を意識的に入れる。
+          「なぜ平行線の錯角は等しいか」を言葉で説明できるか。これが東大数学の本質。
+          英語は「英語のまま読んで英語のまま理解する」体験を増やす。
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="tab-panel phase" id="p3">
+      <div class="phase-card">
+        <div class="phase-goal-box">
+          <h3>Ph.3 高校数学突入・英語準2級（2030.4〜2032.3）</h3>
+          <ul>
+            <li>数学：高校数学I・A（二次関数・三角比・確率）習得</li>
+            <li>英語：英検準2級 合格</li>
+            <li>国語：中学記述力 ＋ 百人一首完全暗記</li>
+            <li>理科：中学全範囲 先取り完了 ／ Newton定期購読</li>
+          </ul>
+        </div>
+        <div class="subject-grid">
+          <div class="subj-card" style="border-color:rgba(59,130,246,.3)">
+            <h4><span class="subj-dot" style="background:var(--math)"></span>数学</h4>
+            <table>
+              <tr><td>小6（2030）</td><td>中3数学完了（二次・三平方・確率）＋ 高数I 入門 → <span class="cert-badge">3級</span></td></tr>
+              <tr><td>中1（2031）</td><td>高数I（二次関数・三角比）＋ 高数A → <span class="cert-badge">準2級</span></td></tr>
+              <tr><td>中1後半</td><td>青チャートI・A を例題から通読開始</td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(16,185,129,.3)">
+            <h4><span class="subj-dot" style="background:var(--eng)"></span>英語</h4>
+            <table>
+              <tr><td>小6（2030）</td><td>現在完了・不定詞・動名詞・YL2.5〜3.5多読 → <span class="cert-badge">英検3級</span></td></tr>
+              <tr><td>中1（2031）</td><td>関係代名詞・仮定法入門・400〜600語の長文週3本 → <span class="cert-badge">準2級</span></td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(245,158,11,.3)">
+            <h4><span class="subj-dot" style="background:var(--jpn)"></span>国語</h4>
+            <table>
+              <tr><td>漢字</td><td><span class="cert-badge">漢検5→4級</span></td></tr>
+              <tr><td>古典入門</td><td>竹取物語・枕草子の冒頭を音読</td></tr>
+              <tr><td>読解</td><td>「筆者の主張を1文で言うと？」を常に意識</td></tr>
+              <tr><td>暗記</td><td>百人一首100首完全暗記（古語の語感を育てる）</td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(139,92,246,.3)">
+            <h4><span class="subj-dot" style="background:var(--sci)"></span>理科・社会</h4>
+            <table>
+              <tr><td>理科</td><td>中学理科全範囲 先取り完了（物質・力・電流・生物・天体）</td></tr>
+              <tr><td>理科</td><td>Newton（月刊）を定期購読 ── 最高の知的刺激</td></tr>
+              <tr><td>社会</td><td>日本史通史（原始〜現代）／ 世界地理基礎 ／ 中学公民</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="papa-note mt3">
+          <strong>塾講師パパへ：</strong>
+          数学準2級（高1相当）が中1で取れれば東大への数学ルートは十分間に合う。
+          定期テストは当然100点。「試験が簡単すぎる」という感覚を育てることが目標。
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="tab-panel phase" id="p4">
+      <div class="phase-card">
+        <div class="phase-goal-box">
+          <h3>Ph.4 高校内容先取り・四日市高校 合格（2032.4〜2034.3）</h3>
+          <ul>
+            <li>数学：高校数学II・B ＋ 数IIIの入口 習得</li>
+            <li>英語：英検2級 合格（国際科学科選考で有利！）</li>
+            <li>理科：高校物理基礎・化学基礎 先取り</li>
+            <li>内申：中1〜中3通じてオール5を維持</li>
+          </ul>
+        </div>
+        <div class="subject-grid">
+          <div class="subj-card" style="border-color:rgba(59,130,246,.3)">
+            <h4><span class="subj-dot" style="background:var(--math)"></span>数学</h4>
+            <table>
+              <tr><td>中2（2032）</td><td>高数II（複素数・指数対数・三角関数・図形と方程式）→ <span class="cert-badge">2級</span></td></tr>
+              <tr><td>中3（2033）</td><td>高数B（数列・ベクトル）＋ 数IIIの極限・微分 入門 → <span class="cert-badge">準1級</span></td></tr>
+              <tr><td>受験数学</td><td>過去問で90点以上安定したら即 数IIIへ移行</td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(16,185,129,.3)">
+            <h4><span class="subj-dot" style="background:var(--eng)"></span>英語</h4>
+            <table>
+              <tr><td>中2（2032）</td><td>YL4〜5多読・100語エッセイ週1本 → <span class="cert-badge">英検2級</span></td></tr>
+              <tr><td>中3（2033）</td><td>700〜1000語速読・英語要約100語・英検準1準備</td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(245,158,11,.3)">
+            <h4><span class="subj-dot" style="background:var(--jpn)"></span>国語</h4>
+            <table>
+              <tr><td>漢字</td><td><span class="cert-badge">漢検3→準2級</span></td></tr>
+              <tr><td>古典文法</td><td>動詞の活用・助動詞の意味（完了・過去・推量）</td></tr>
+              <tr><td>現代文</td><td>評論文の論旨把握 ＋ 200〜400字記述</td></tr>
+              <tr><td>受験国語</td><td>過去問で安定90点</td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(139,92,246,.3)">
+            <h4><span class="subj-dot" style="background:var(--sci)"></span>理科（先取り）</h4>
+            <table>
+              <tr><td>物理基礎</td><td>運動の法則・エネルギー・波・電流</td></tr>
+              <tr><td>化学基礎</td><td>原子・分子・モル計算・化学結合</td></tr>
+              <tr><td>受験理科</td><td>中学理科 満点レベルで完璧に</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="papa-note mt3">
+          <strong>塾講師パパへ：</strong>
+          高校受験の数学は「簡単すぎる」と感じる段階が理想。
+          時間を受験に使いすぎない。入試3ヶ月前から過去問週1回で安定したら 即 数IIIへ移行。
+          内申点は中1から全力で取る。提出物・授業態度・定期テストで差がつく。
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="tab-panel phase" id="p5">
+      <div class="phase-card">
+        <div class="phase-goal-box">
+          <h3>Ph.5 東大対策・仕上げ（2034.4〜2037.3）</h3>
+          <ul>
+            <li>高3夏までに全科目の「完成」を達成</li>
+            <li>東大過去問 最低10年分を解き切る</li>
+            <li>東大実戦・東大オープンで A判定 を安定させる</li>
+            <li>2037年2月 東京大学 理I・理II 合格</li>
+          </ul>
+        </div>
+        <div class="subject-grid">
+          <div class="subj-card" style="border-color:rgba(59,130,246,.3)">
+            <h4><span class="subj-dot" style="background:var(--math)"></span>数学（配点120点）</h4>
+            <table>
+              <tr><td>高1</td><td>数III（極限・微分・積分）完成 ／ 青チャートI〜III全例題</td></tr>
+              <tr><td>高2</td><td>一対一対応の演習（全6冊）／ 東大過去問1990年代〜</td></tr>
+              <tr><td>高3</td><td>新数学演習 ／ 過去問10年分 ／ 目標：<span class="cert-badge">60点/120点</span></td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(16,185,129,.3)">
+            <h4><span class="subj-dot" style="background:var(--eng)"></span>英語（配点120点）</h4>
+            <table>
+              <tr><td>高1</td><td>大人向けペーパーバック多読 ／ 東大形式の構造把握 → <span class="cert-badge">準1級合格</span></td></tr>
+              <tr><td>高2</td><td>要約(60〜90語)・英作文(120〜150語)・BBC/TED毎日 → 1級挑戦</td></tr>
+              <tr><td>高3</td><td>過去問10年分 ／ 和文英訳 ／ 目標：<span class="cert-badge">90点/120点</span></td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(139,92,246,.3)">
+            <h4><span class="subj-dot" style="background:var(--sci)"></span>物理（配点60点）</h4>
+            <table>
+              <tr><td>高1〜高2前</td><td>力学・エネルギー・運動量 ／「物理のエッセンス」</td></tr>
+              <tr><td>高2後〜高3前</td><td>電磁気・波動・熱力学・原子 ／「名問の森」</td></tr>
+              <tr><td>高3</td><td>東大物理25ヵ年 ／ 目標：<span class="cert-badge">40点/60点</span></td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(239,68,68,.3)">
+            <h4><span class="subj-dot" style="background:var(--soc)"></span>化学（配点60点）</h4>
+            <table>
+              <tr><td>高1〜高2前</td><td>原子・モル・酸塩基・酸化還元 ／「化学の新研究」</td></tr>
+              <tr><td>高2後〜高3前</td><td>有機（構造決定 頻出！）/ 無機 / 高分子</td></tr>
+              <tr><td>高3</td><td>東大化学25ヵ年 ／ 目標：<span class="cert-badge">40点/60点</span></td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(245,158,11,.3)">
+            <h4><span class="subj-dot" style="background:var(--jpn)"></span>国語（配点80点）</h4>
+            <table>
+              <tr><td>高1〜高2</td><td>古文文法全体系 ／ 漢文句法30句 ／「現代文と格闘する」</td></tr>
+              <tr><td>高3</td><td>東大国語25ヵ年 ／ 古文・漢文は得点源として安定化</td></tr>
+            </table>
+          </div>
+          <div class="subj-card" style="border-color:rgba(255,255,255,.1)">
+            <h4><span class="subj-dot" style="background:var(--text2)"></span>情報・地理B（共通テスト）</h4>
+            <table>
+              <tr><td>情報I</td><td>学校授業 ＋ 模試演習 ／ 目標：<span class="cert-badge">70点</span></td></tr>
+              <tr><td>地理B</td><td>系統地理→地誌→共通テスト演習 ／ 目標：<span class="cert-badge">85点</span></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="papa-note mt3">
+          <strong>塾講師パパへ（東大数学の戦略）：</strong>
+          東大数学は「6問中4問完答＋部分点」が合格ライン。全問解こうとしない。
+          問題の取捨選択と部分点の積み上げが戦略。高2夏に過去問の感触を掴むこと。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YOKKAICHI -->
+<section id="yokkaichi" style="background:var(--bg2);">
+  <div class="container">
+    <div class="yokkaichi-header">
+      <h2>四日市高校 国際科学科</h2>
+      <p>三重県内トップの公立高校。理数・英語に特化した選抜コース。東大・京大・医学部への進学実績あり。<br>
+      東大理系を目指す公立ルートとして、三重県内で最短経路。</p>
+    </div>
+    <div class="section-title" style="margin-bottom:1rem;">受験スケジュール（<span>中1〜中3</span>）</div>
+    <div class="schedule-grid">
+      <div class="schedule-item">
+        <div class="schedule-time">中1夏<br>2031</div>
+        <div class="schedule-text">
+          <strong>三重県の模試を初受験</strong>
+          内申・当日点の現在地を把握。弱点科目を特定する。
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">中2春<br>2032</div>
+        <div class="schedule-text">
+          <strong>第一志望を正式決定</strong>
+          四日市高校 国際科学科の選考方式・出題傾向を把握。過去問を眺める。
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">中2冬<br>2032</div>
+        <div class="schedule-text">
+          <strong>受験5科目の基礎を完成</strong>
+          内申はオール5を目標に維持。提出物・授業態度で落とさない。
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">中3春<br>2033</div>
+        <div class="schedule-text">
+          <strong>過去問演習スタート</strong>
+          三重県公立入試 ＋ 国際科学科の英語重点問題に慣れる。
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">中3夏<br>2033</div>
+        <div class="schedule-text">
+          <strong>弱点科目の集中補強</strong>
+          記述力・英語作文の強化。英検2級合格済みなら英語は圧倒的有利。
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">中3秋<br>2033</div>
+        <div class="schedule-text">
+          <strong>本番想定模試を月1回</strong>
+          合格水準を安定させる。国際科学科は英語力が差をつける科目。
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">中3冬<br>2033</div>
+        <div class="schedule-text">
+          <strong>過去問3年分×3周</strong>
+          「余裕で合格」の水準まで仕上げる。受験勉強に全力投球しない。
+        </div>
+      </div>
+      <div class="schedule-item" style="border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.05);">
+        <div class="schedule-time" style="background:rgba(16,185,129,.25);color:var(--eng)">2034年<br>3月</div>
+        <div class="schedule-text">
+          <strong style="color:var(--eng)">四日市高校 国際科学科 合格！</strong>
+          → 即、高校数学III・物理・化学の本格学習へ移行
+        </div>
+      </div>
+    </div>
+    <div class="alert-box">
+      <span class="alert-icon">⚠</span>
+      <div>
+        <strong style="color:var(--jpn)">内申点は中1から全力で取る</strong><br>
+        国際科学科は当日点＋内申点の総合選考。中1〜中3の3年間、提出物・授業態度・定期テスト（オール5）を維持すること。
+        「手を抜ける科目はない」を前提に。英語力が既に高水準なら選考で圧倒的に有利。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM SPECS -->
+<section id="exam">
+  <div class="container">
+    <div class="section-title">東大入試 <span>スペック</span></div>
+    <div class="section-sub">理I・理II の配点構成と目標得点</div>
+
+    <div class="exam-intro">
+      <div style="font-size:.85rem;color:var(--text2);margin-bottom:.75rem;">東大の配点構成（理I・理II）</div>
+      <div class="ratio-bar">
+        <div class="ratio-seg" style="width:20%;background:var(--bg3);color:var(--text2);">
+          共通テスト 110点
+        </div>
+        <div class="ratio-seg" style="width:80%;background:linear-gradient(90deg,var(--gold),#e8a000);color:#000;">
+          二次試験 440点 ← ここが全て
+        </div>
+      </div>
+      <p style="font-size:.78rem;color:var(--text2);">
+        二次試験の比率が <strong style="color:var(--gold)">80%</strong>。
+        共通テストは「足切り回避＋α」と割り切ってよい。二次試験で勝負を決める。
+      </p>
+    </div>
+
+    <div style="margin-bottom:1.5rem;">
+      <div style="font-size:.85rem;color:var(--text2);margin-bottom:.75rem;">二次試験 科目別 目標得点</div>
+      <div class="score-grid">
+        <div class="score-item"><span class="score-label">数学（理系）</span><span class="score-val" style="color:var(--math)">60 / 120点</span></div>
+        <div class="score-item"><span class="score-label">英語</span><span class="score-val" style="color:var(--eng)">90 / 120点</span></div>
+        <div class="score-item"><span class="score-label">物理</span><span class="score-val" style="color:var(--sci)">40 / 60点</span></div>
+        <div class="score-item"><span class="score-label">化学</span><span class="score-val" style="color:var(--soc)">40 / 60点</span></div>
+        <div class="score-item"><span class="score-label">国語</span><span class="score-val" style="color:var(--jpn)">55 / 80点</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:.85rem;color:var(--text2);margin-bottom:.75rem;">共通テスト 目標得点</div>
+      <div class="score-grid">
+        <div class="score-item"><span class="score-label">国語</span><span class="score-val">170 / 200</span></div>
+        <div class="score-item"><span class="score-label">数学I・A</span><span class="score-val">90 / 100</span></div>
+        <div class="score-item"><span class="score-label">数学II・B・C</span><span class="score-val">90 / 100</span></div>
+        <div class="score-item"><span class="score-label">英語R</span><span class="score-val">90 / 100</span></div>
+        <div class="score-item"><span class="score-label">英語L</span><span class="score-val">90 / 100</span></div>
+        <div class="score-item"><span class="score-label">物理</span><span class="score-val">90 / 100</span></div>
+        <div class="score-item"><span class="score-label">化学</span><span class="score-val">90 / 100</span></div>
+        <div class="score-item"><span class="score-label">地理B</span><span class="score-val">85 / 100</span></div>
+        <div class="score-item"><span class="score-label">情報I</span><span class="score-val">70 / 100</span></div>
+        <div class="score-item" style="border-color:rgba(240,180,41,.3)"><span class="score-label" style="color:var(--gold)">合計目標</span><span class="score-val">≒ 855 / 900</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section id="materials" style="background:var(--bg2);">
+  <div class="container">
+    <div class="section-title">推奨 <span>教材一覧</span></div>
+    <div class="section-sub">フェーズ別に使うべき教材をまとめた</div>
+
+    <div class="mat-tabs">
+      <button class="mat-tab active" onclick="switchTab('mat','m1',this)">小学生（Ph.1〜2）</button>
+      <button class="mat-tab" onclick="switchTab('mat','m2',this)">中学生（Ph.3〜4）</button>
+      <button class="mat-tab" onclick="switchTab('mat','m3',this)">高校生（Ph.5）</button>
+    </div>
+
+    <div class="mat-panel active" id="m1">
+      <table class="mat-table">
+        <thead><tr><th>科目</th><th>教材</th><th>使い方</th></tr></thead>
+        <tbody>
+          <tr><td>算数/数学</td><td>スタディサプリ 小学・中学講座</td><td>先取り予習の主軸</td></tr>
+          <tr><td>算数/数学</td><td>実用数学技能検定 過去問題集</td><td>検定直前対策</td></tr>
+          <tr><td>算数/数学</td><td>Z会 算数（小4〜）</td><td>思考力問題の補強</td></tr>
+          <tr><td>英語</td><td>Oxford Phonics World</td><td>フォニックス完全習得</td></tr>
+          <tr><td>英語</td><td>Oxford Reading Tree（ORT）</td><td>英語多読の基礎</td></tr>
+          <tr><td>英語</td><td>英検過去問（各級）</td><td>検定直前対策</td></tr>
+          <tr><td>国語</td><td>漢検過去問（各級）</td><td>漢字力の定着</td></tr>
+          <tr><td>国語</td><td>陰山メソッド 徹底反復</td><td>読み書き計算の基礎</td></tr>
+          <tr><td>理科</td><td>NHK for School</td><td>映像で直感的理解</td></tr>
+          <tr><td>理科</td><td>学研の科学（実験キット）</td><td>実体験・好奇心維持</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mat-panel" id="m2">
+      <table class="mat-table">
+        <thead><tr><th>科目</th><th>教材</th><th>使い方</th></tr></thead>
+        <tbody>
+          <tr><td>数学</td><td>青チャート 数学I・A（小6〜）</td><td>体系的理解・例題→練習</td></tr>
+          <tr><td>数学</td><td>月刊「大学への数学」（東京出版）</td><td>思考力・応用力の強化</td></tr>
+          <tr><td>英語</td><td>スタディサプリ 高校英語講座</td><td>文法体系の先取り</td></tr>
+          <tr><td>英語</td><td>Oxford Bookworms シリーズ</td><td>英語多読（YL 2〜5）</td></tr>
+          <tr><td>英語</td><td>英検準1級・1級 過去問</td><td>高度な読解力強化</td></tr>
+          <tr><td>国語</td><td>古典文法 基礎（旺文社等）</td><td>古典の体系的学習</td></tr>
+          <tr><td>理科</td><td>スタディサプリ 高校物理・化学</td><td>高校理科の先取り</td></tr>
+          <tr><td>理科</td><td>Newton（月刊科学誌）</td><td>知的好奇心の維持・深化</td></tr>
+          <tr><td>社会</td><td>山川 詳説日本史 / 世界史</td><td>高校レベルの通史理解</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mat-panel" id="m3">
+      <table class="mat-table">
+        <thead><tr><th>科目</th><th>教材</th><th>使い方</th></tr></thead>
+        <tbody>
+          <tr><td>数学</td><td>一対一対応の演習（東京出版）全6冊</td><td>標準〜応用の橋渡し</td></tr>
+          <tr><td>数学</td><td>新数学演習（東京出版）</td><td>最難問・東大レベル対策</td></tr>
+          <tr><td>数学</td><td>東大数学25ヵ年（教学社）</td><td>過去問演習</td></tr>
+          <tr><td>英語</td><td>ポレポレ英文読解プロセス50</td><td>長文読解の精度向上</td></tr>
+          <tr><td>英語</td><td>東大英語25ヵ年（教学社）</td><td>過去問演習</td></tr>
+          <tr><td>物理</td><td>物理のエッセンス（河合出版）</td><td>基礎〜標準の確立</td></tr>
+          <tr><td>物理</td><td>名問の森（河合出版）</td><td>応用・入試レベル</td></tr>
+          <tr><td>物理</td><td>東大物理25ヵ年（教学社）</td><td>過去問演習</td></tr>
+          <tr><td>化学</td><td>化学の新研究（三省堂）</td><td>辞書的に活用・深い理解</td></tr>
+          <tr><td>化学</td><td>化学の新演習（三省堂）</td><td>標準〜応用の演習</td></tr>
+          <tr><td>化学</td><td>東大化学25ヵ年（教学社）</td><td>過去問演習</td></tr>
+          <tr><td>国語</td><td>現代文と格闘する（河合出版）</td><td>現代文記述の基礎</td></tr>
+          <tr><td>国語</td><td>東大国語25ヵ年（教学社）</td><td>過去問演習</td></tr>
+          <tr><td>地理</td><td>村瀬のゼロからわかる地理B</td><td>共通テスト地理対策</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PAPA -->
+<section id="papa">
+  <div class="container">
+    <div class="section-title">塾講師パパへ <span>大切な5つのこと</span></div>
+    <div class="section-sub">このロードマップを活かすために、特に守ってほしいこと</div>
+
+    <div class="papa-grid">
+      <div class="papa-card">
+        <div class="num">01</div>
+        <h3>「説明させる」を徹底する</h3>
+        <p>答えが合っていても「なんで？」を必ず聞く。説明できない理解は存在しない。東大は記述式が多く、「わかってるけど書けない」が致命傷になる。</p>
+      </div>
+      <div class="papa-card">
+        <div class="num">02</div>
+        <h3>間違え復習動画を続ける</h3>
+        <p>現在のやり方は最強。1問の間違いを「完全に説明できるまで」繰り返す仕組みが東大レベルの精度を生む。絶対にやめないこと。</p>
+      </div>
+      <div class="papa-card">
+        <div class="num">03</div>
+        <h3>検定を「レベルアップ」として使う</h3>
+        <p>競争好きな性格を活かし、検定合格を目に見える目標に。合格したら一緒に次のレベルを設定する。「自分で決める」主体感が長期継続の鍵。</p>
+      </div>
+      <div class="papa-card">
+        <div class="num">04</div>
+        <h3>読書だけは何があっても守る</h3>
+        <p>毎日15分。国語力は「蓄積」で育ち、急には作れない。どんなに忙しくなっても死守する。科学系の本が本人の興味に最も合う。</p>
+      </div>
+      <div class="papa-card">
+        <div class="num">05</div>
+        <h3>小4以降は「自分で決める時間」を</h3>
+        <p>親が全部を管理するほど自律学習力が育たない。「今日は何をやるか」を本人に決めさせる時間を意図的に作る。これが東大生の共通点。</p>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;">
+      <div style="font-size:.85rem;font-weight:700;color:var(--soc);margin-bottom:.75rem;">やってはいけないこと</div>
+      <div class="ng-grid">
+        <div class="ng-card">
+          <div class="ng-label">NG 01</div>
+          <p>先取りのための先取りをしない。「小2で中学数学！」が目的にならないよう注意。深さ ＞ 速さ。</p>
+        </div>
+        <div class="ng-card">
+          <div class="ng-label">NG 02</div>
+          <p>検定不合格を叱らない。失敗は「情報」。「何が足りなかったか」を一緒に分析するプロセスを習慣化する。</p>
+        </div>
+        <div class="ng-card">
+          <div class="ng-label">NG 03</div>
+          <p>全部を管理・スケジュール化しない。余白と自由を残す。自律学習力が最終的に勝敗を決める。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-msg">「パパより賢いところへ行く」── その言葉を、14年後に現実にする。</div>
+  <div>作成：2026年6月 ／ 次回見直し：小4（2028年4月）・中1（2031年4月）・高1（2034年4月）</div>
+</footer>
+
+<script>
+  function switchTab(group, targetId, btn) {
+    // パネルを切り替え
+    document.querySelectorAll('.tab-panel.' + group).forEach(p => p.classList.remove('active'));
+    document.getElementById(targetId).classList.add('active');
+    // ボタンのactiveを切り替え
+    btn.closest('div').querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // NAVのアクティブ管理
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+
+  // プログレスバーのアニメーション
+  setTimeout(() => {
+    document.querySelectorAll('.bar-fill').forEach(bar => {
+      const w = bar.style.width;
+      bar.style.width = '0';
+      setTimeout(() => { bar.style.width = w; }, 100);
+    });
+  }, 200);
+</script>
+</body>
+</html>
