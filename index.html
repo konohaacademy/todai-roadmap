@@ -348,24 +348,69 @@
     font-size:.85rem;font-weight:700;color:var(--gold);
   }
 
-  /* ─── MATERIALS ─── */
-  .mat-tabs{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap;}
-  .mat-tab{
+  /* ─── STUDY PLAN ─── */
+  .route-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+  .route-tab{
     background:var(--bg3);border:1px solid var(--border);
-    color:var(--text2);font-size:.78rem;font-weight:700;
-    padding:.4rem .9rem;border-radius:6px;cursor:pointer;
+    color:var(--text2);font-size:.82rem;font-weight:700;
+    padding:.5rem 1.2rem;border-radius:8px;cursor:pointer;
     transition:all .2s;font-family:inherit;
   }
-  .mat-tab.active{background:var(--bg3);border-color:var(--sci);color:var(--sci);}
-  .mat-panel{display:none;}
-  .mat-panel.active{display:block;}
-  .mat-table{width:100%;border-collapse:collapse;font-size:.78rem;}
-  .mat-table th{
-    background:var(--bg3);color:var(--text2);
-    font-size:.7rem;font-weight:700;padding:.5rem .75rem;text-align:left;
+  .route-tab:hover{border-color:var(--gold);color:var(--gold);}
+  .route-tab.active{background:var(--gold);border-color:var(--gold);color:#000;}
+  .route-cols{display:grid;grid-template-columns:1fr 2fr;gap:1.25rem;}
+  @media(max-width:700px){.route-cols{grid-template-columns:1fr;}}
+  .sapuri-card{
+    background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.2);
+    border-radius:12px;padding:1.1rem;
   }
-  .mat-table td{padding:.5rem .75rem;border-bottom:1px solid var(--border);}
-  .mat-table tr:hover td{background:rgba(255,255,255,0.02);}
+  .sapuri-card h3{
+    font-size:.78rem;font-weight:700;color:var(--math);
+    margin-bottom:.85rem;padding-bottom:.5rem;border-bottom:1px solid rgba(59,130,246,.2);
+    letter-spacing:.04em;
+  }
+  .sapuri-row{
+    display:flex;flex-direction:column;gap:.3rem;
+    padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.04);
+  }
+  .sapuri-row:last-child{border-bottom:none;}
+  .sapuri-when{font-size:.68rem;color:var(--math);font-weight:700;}
+  .sapuri-course{font-size:.76rem;}
+  .sapuri-level{
+    display:inline-block;font-size:.62rem;font-weight:700;
+    background:rgba(59,130,246,.15);color:var(--math);
+    padding:.1rem .4rem;border-radius:4px;margin-top:.15rem;
+  }
+  .route-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:12px;padding:1.1rem;
+  }
+  .route-card h3{
+    font-size:.78rem;font-weight:700;
+    margin-bottom:.85rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);
+    letter-spacing:.04em;
+  }
+  .route-table{width:100%;border-collapse:collapse;font-size:.75rem;}
+  .route-table th{
+    background:var(--bg3);color:var(--text2);
+    font-size:.68rem;font-weight:700;padding:.45rem .6rem;text-align:left;
+    white-space:nowrap;
+  }
+  .route-table td{padding:.45rem .6rem;border-bottom:1px solid var(--border);vertical-align:top;}
+  .route-table tr:hover td{background:rgba(255,255,255,.02);}
+  .route-table .when{color:var(--text2);font-size:.7rem;white-space:nowrap;}
+  .route-table .book{font-weight:500;}
+  .route-table .how{color:var(--text2);font-size:.72rem;}
+  .criteria{
+    display:inline-block;font-size:.62rem;font-weight:700;
+    background:rgba(240,180,41,.15);color:var(--gold);
+    padding:.12rem .4rem;border-radius:4px;white-space:nowrap;
+  }
+  .criteria.ref{background:rgba(139,92,246,.15);color:var(--sci);}
+  .sub-title{
+    font-size:.72rem;font-weight:700;color:var(--text2);
+    margin:1rem 0 .4rem;letter-spacing:.06em;text-transform:uppercase;
+  }
 
   /* ─── PAPA ─── */
   #papa{background:var(--bg2);}
@@ -430,7 +475,7 @@
   <a href="#phases">フェーズ詳細</a>
   <a href="#yokkaichi">四日市高校</a>
   <a href="#exam">東大入試</a>
-  <a href="#materials">教材</a>
+  <a href="#study-plan">参考書ルート</a>
   <a href="#papa">パパへ</a>
 </nav>
 
@@ -1288,72 +1333,306 @@
   </div>
 </section>
 
-<!-- MATERIALS -->
-<section id="materials" style="background:var(--bg2);">
+<!-- STUDY PLAN -->
+<section id="study-plan" style="background:var(--bg2);">
   <div class="container">
-    <div class="section-title">推奨 <span>教材一覧</span></div>
-    <div class="section-sub">フェーズ別に使うべき教材をまとめた</div>
+    <div class="section-title">受験対策 <span>参考書ルート</span></div>
+    <div class="section-sub">中1〜高3 ／ スタディサプリ × 市販参考書 ／ 教科別・時期別・完成基準付き</div>
 
-    <div class="mat-tabs">
-      <button class="mat-tab active" onclick="switchTab('mat','m1',this)">小学生（Ph.1〜2）</button>
-      <button class="mat-tab" onclick="switchTab('mat','m2',this)">中学生（Ph.3〜4）</button>
-      <button class="mat-tab" onclick="switchTab('mat','m3',this)">高校生（Ph.5）</button>
+    <div class="route-tabs">
+      <button class="route-tab active" onclick="switchTab('route','r-math',this)">数学</button>
+      <button class="route-tab" onclick="switchTab('route','r-eng',this)">英語</button>
+      <button class="route-tab" onclick="switchTab('route','r-phy',this)">物理</button>
+      <button class="route-tab" onclick="switchTab('route','r-chem',this)">化学</button>
+      <button class="route-tab" onclick="switchTab('route','r-jpn',this)">国語</button>
+      <button class="route-tab" onclick="switchTab('route','r-common',this)">共通テスト</button>
     </div>
 
-    <div class="mat-panel active" id="m1">
-      <table class="mat-table">
-        <thead><tr><th>科目</th><th>教材</th><th>使い方</th></tr></thead>
-        <tbody>
-          <tr><td>算数/数学</td><td>スタディサプリ 小学・中学講座</td><td>先取り予習の主軸</td></tr>
-          <tr><td>算数/数学</td><td>実用数学技能検定 過去問題集</td><td>検定直前対策</td></tr>
-          <tr><td>算数/数学</td><td>Z会 算数（小4〜）</td><td>思考力問題の補強</td></tr>
-          <tr><td>英語</td><td>Oxford Phonics World</td><td>フォニックス完全習得</td></tr>
-          <tr><td>英語</td><td>Oxford Reading Tree（ORT）</td><td>英語多読の基礎</td></tr>
-          <tr><td>英語</td><td>英検過去問（各級）</td><td>検定直前対策</td></tr>
-          <tr><td>国語</td><td>漢検過去問（各級）</td><td>漢字力の定着</td></tr>
-          <tr><td>国語</td><td>陰山メソッド 徹底反復</td><td>読み書き計算の基礎</td></tr>
-          <tr><td>理科</td><td>NHK for School</td><td>映像で直感的理解</td></tr>
-          <tr><td>理科</td><td>学研の科学（実験キット）</td><td>実体験・好奇心維持</td></tr>
-        </tbody>
-      </table>
+    <!-- 数学 -->
+    <div class="tab-panel route active" id="r-math">
+      <div class="route-cols">
+        <div class="sapuri-card">
+          <h3>スタディサプリ 数学</h3>
+          <div class="sapuri-row">
+            <div class="sapuri-when">中1（2031）</div>
+            <div class="sapuri-course">数学I・A</div>
+            <span class="sapuri-level">スタンダードレベル</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when">中2（2032）</div>
+            <div class="sapuri-course">数学II・B</div>
+            <span class="sapuri-level">スタンダード → ハイレベル</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when">中3〜高1（2033-34）</div>
+            <div class="sapuri-course">数学III・C</div>
+            <span class="sapuri-level">ハイレベル</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when">高2（2035）</div>
+            <div class="sapuri-course">総復習・弱点補強</div>
+            <span class="sapuri-level">ハイレベル</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when">高3（2036）</div>
+            <div class="sapuri-course">過去問演習に完全移行</div>
+            <span class="sapuri-level">スタサプ卒業</span>
+          </div>
+        </div>
+        <div class="route-card">
+          <h3 style="color:var(--math)">参考書ルート</h3>
+          <table class="route-table">
+            <thead><tr><th>時期</th><th>参考書</th><th>どこまで</th><th>完成条件</th></tr></thead>
+            <tbody>
+              <tr><td class="when">中1〜</td><td class="book">青チャート 数学I・A</td><td class="how">全例題＋練習問題</td><td><span class="criteria">例題を見ずに解ける</span></td></tr>
+              <tr><td class="when">中2〜</td><td class="book">青チャート 数学II・B</td><td class="how">全例題＋練習問題</td><td><span class="criteria">例題を見ずに解ける</span></td></tr>
+              <tr><td class="when">中3〜</td><td class="book">青チャート 数学III</td><td class="how">全例題＋練習問題</td><td><span class="criteria">例題を見ずに解ける</span></td></tr>
+              <tr><td class="when">高2</td><td class="book">一対一対応の演習（全6冊）</td><td class="how">全問</td><td><span class="criteria">解法を口で説明できる</span></td></tr>
+              <tr><td class="when">高2後半</td><td class="book">新数学スタンダード演習</td><td class="how">全問</td><td><span class="criteria">7割以上完答</span></td></tr>
+              <tr><td class="when">高3前半</td><td class="book">新数学演習（東京出版）</td><td class="how">全問</td><td><span class="criteria">部分点込み8割</span></td></tr>
+              <tr><td class="when">高3</td><td class="book">東大数学25ヵ年（直近15年）</td><td class="how">全問</td><td><span class="criteria">時間内に4問完答</span></td></tr>
+            </tbody>
+          </table>
+          <div class="papa-note mt2">東大数学は「6問中4問完答＋部分点」が合格ライン。青チャートを中1〜中3で完成させれば、高2以降の演習系に十分な時間が取れる。</div>
+        </div>
+      </div>
     </div>
-    <div class="mat-panel" id="m2">
-      <table class="mat-table">
-        <thead><tr><th>科目</th><th>教材</th><th>使い方</th></tr></thead>
-        <tbody>
-          <tr><td>数学</td><td>青チャート 数学I・A（小6〜）</td><td>体系的理解・例題→練習</td></tr>
-          <tr><td>数学</td><td>月刊「大学への数学」（東京出版）</td><td>思考力・応用力の強化</td></tr>
-          <tr><td>英語</td><td>スタディサプリ 高校英語講座</td><td>文法体系の先取り</td></tr>
-          <tr><td>英語</td><td>Oxford Bookworms シリーズ</td><td>英語多読（YL 2〜5）</td></tr>
-          <tr><td>英語</td><td>英検準1級・1級 過去問</td><td>高度な読解力強化</td></tr>
-          <tr><td>国語</td><td>古典文法 基礎（旺文社等）</td><td>古典の体系的学習</td></tr>
-          <tr><td>理科</td><td>スタディサプリ 高校物理・化学</td><td>高校理科の先取り</td></tr>
-          <tr><td>理科</td><td>Newton（月刊科学誌）</td><td>知的好奇心の維持・深化</td></tr>
-          <tr><td>社会</td><td>山川 詳説日本史 / 世界史</td><td>高校レベルの通史理解</td></tr>
-        </tbody>
-      </table>
+
+    <!-- 英語 -->
+    <div class="tab-panel route" id="r-eng">
+      <div class="route-cols">
+        <div class="sapuri-card" style="background:rgba(16,185,129,.05);border-color:rgba(16,185,129,.2);">
+          <h3 style="color:var(--eng);border-color:rgba(16,185,129,.2)">スタディサプリ 英語<br><span style="font-size:.65rem;font-weight:400;color:var(--text2)">関正生先生</span></h3>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--eng)">中1〜中3</div>
+            <div class="sapuri-course">中学英語 / 高校英語基礎</div>
+            <span class="sapuri-level" style="background:rgba(16,185,129,.15);color:var(--eng)">スタンダード</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--eng)">高1</div>
+            <div class="sapuri-course">英文法・英語表現</div>
+            <span class="sapuri-level" style="background:rgba(16,185,129,.15);color:var(--eng)">スタンダード→ハイレベル</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--eng)">高2</div>
+            <div class="sapuri-course">英語読解・英作文</div>
+            <span class="sapuri-level" style="background:rgba(16,185,129,.15);color:var(--eng)">ハイレベル→トップレベル</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--eng)">高3</div>
+            <div class="sapuri-course">志望校別対策・リスニング</div>
+            <span class="sapuri-level" style="background:rgba(16,185,129,.15);color:var(--eng)">東大特化</span>
+          </div>
+        </div>
+        <div class="route-card">
+          <h3 style="color:var(--eng)">参考書ルート</h3>
+          <table class="route-table">
+            <thead><tr><th>時期</th><th>参考書</th><th>どこまで</th><th>完成条件</th></tr></thead>
+            <tbody>
+              <tr><td class="when">中1〜中2</td><td class="book">システム英単語 Basic</td><td class="how">全1200語</td><td><span class="criteria">英→日・日→英 即答</span></td></tr>
+              <tr><td class="when">中3〜高1</td><td class="book">システム英単語（5000語版）</td><td class="how">全2027語</td><td><span class="criteria">英→日 即答</span></td></tr>
+              <tr><td class="when">高1</td><td class="book">総合英語 Evergreen</td><td class="how">全体通読</td><td><span class="criteria">例文100本暗唱</span></td></tr>
+              <tr><td class="when">高1〜高2</td><td class="book">ポレポレ英文読解プロセス50</td><td class="how">全50題</td><td><span class="criteria">解説なしで読める</span></td></tr>
+              <tr><td class="when">高2</td><td class="book">英文解釈の技術100</td><td class="how">全100題</td><td><span class="criteria">精読で全訳できる</span></td></tr>
+              <tr><td class="when">高2</td><td class="book">大矢英作文（旺文社）</td><td class="how">全問</td><td><span class="criteria">模範解答の8割の精度</span></td></tr>
+              <tr><td class="when">高3</td><td class="book">東大英語25ヵ年（直近15年）</td><td class="how">全問</td><td><span class="criteria">目標 90/120点</span></td></tr>
+            </tbody>
+          </table>
+          <div class="papa-note mt2">英単語は中1で即スタート。システム英単語 Basic → 5000語版の2段階で受験語彙を完成。スタサプは「インプット」、Evergreen・ポレポレは「精度の担保」として並走させる。</div>
+        </div>
+      </div>
     </div>
-    <div class="mat-panel" id="m3">
-      <table class="mat-table">
-        <thead><tr><th>科目</th><th>教材</th><th>使い方</th></tr></thead>
-        <tbody>
-          <tr><td>数学</td><td>一対一対応の演習（東京出版）全6冊</td><td>標準〜応用の橋渡し</td></tr>
-          <tr><td>数学</td><td>新数学演習（東京出版）</td><td>最難問・東大レベル対策</td></tr>
-          <tr><td>数学</td><td>東大数学25ヵ年（教学社）</td><td>過去問演習</td></tr>
-          <tr><td>英語</td><td>ポレポレ英文読解プロセス50</td><td>長文読解の精度向上</td></tr>
-          <tr><td>英語</td><td>東大英語25ヵ年（教学社）</td><td>過去問演習</td></tr>
-          <tr><td>物理</td><td>物理のエッセンス（河合出版）</td><td>基礎〜標準の確立</td></tr>
-          <tr><td>物理</td><td>名問の森（河合出版）</td><td>応用・入試レベル</td></tr>
-          <tr><td>物理</td><td>東大物理25ヵ年（教学社）</td><td>過去問演習</td></tr>
-          <tr><td>化学</td><td>化学の新研究（三省堂）</td><td>辞書的に活用・深い理解</td></tr>
-          <tr><td>化学</td><td>化学の新演習（三省堂）</td><td>標準〜応用の演習</td></tr>
-          <tr><td>化学</td><td>東大化学25ヵ年（教学社）</td><td>過去問演習</td></tr>
-          <tr><td>国語</td><td>現代文と格闘する（河合出版）</td><td>現代文記述の基礎</td></tr>
-          <tr><td>国語</td><td>東大国語25ヵ年（教学社）</td><td>過去問演習</td></tr>
-          <tr><td>地理</td><td>村瀬のゼロからわかる地理B</td><td>共通テスト地理対策</td></tr>
-        </tbody>
-      </table>
+
+    <!-- 物理 -->
+    <div class="tab-panel route" id="r-phy">
+      <div class="route-cols">
+        <div class="sapuri-card" style="background:rgba(139,92,246,.05);border-color:rgba(139,92,246,.2);">
+          <h3 style="color:var(--sci);border-color:rgba(139,92,246,.2)">スタディサプリ 物理<br><span style="font-size:.65rem;font-weight:400;color:var(--text2)">小杉先生</span></h3>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--sci)">中3〜高1前半</div>
+            <div class="sapuri-course">物理基礎（力・運動・エネルギー）</div>
+            <span class="sapuri-level" style="background:rgba(139,92,246,.15);color:var(--sci)">スタンダード</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--sci)">高1後半〜高2</div>
+            <div class="sapuri-course">物理（電磁気・波動・熱・原子）</div>
+            <span class="sapuri-level" style="background:rgba(139,92,246,.15);color:var(--sci)">ハイレベル</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--sci)">高3</div>
+            <div class="sapuri-course">物理 総合・東大形式</div>
+            <span class="sapuri-level" style="background:rgba(139,92,246,.15);color:var(--sci)">トップレベル</span>
+          </div>
+        </div>
+        <div class="route-card">
+          <h3 style="color:var(--sci)">参考書ルート</h3>
+          <table class="route-table">
+            <thead><tr><th>時期</th><th>参考書</th><th>どこまで</th><th>完成条件</th></tr></thead>
+            <tbody>
+              <tr><td class="when">中3〜高1前半</td><td class="book">物理のエッセンス 力学・波動</td><td class="how">全問</td><td><span class="criteria">解法を自力再現</span></td></tr>
+              <tr><td class="when">高1後半</td><td class="book">物理のエッセンス 電磁気・熱・原子</td><td class="how">全問</td><td><span class="criteria">解法を自力再現</span></td></tr>
+              <tr><td class="when">高1〜高2前半</td><td class="book">良問の風</td><td class="how">全問</td><td><span class="criteria">8割以上自力正解</span></td></tr>
+              <tr><td class="when">高2後半</td><td class="book">名問の森 力学・熱・波動</td><td class="how">全問</td><td><span class="criteria">7割以上完答</span></td></tr>
+              <tr><td class="when">高2〜高3前半</td><td class="book">名問の森 電磁気・原子</td><td class="how">全問</td><td><span class="criteria">7割以上完答</span></td></tr>
+              <tr><td class="when">高3</td><td class="book">東大物理25ヵ年（直近15年）</td><td class="how">全問</td><td><span class="criteria">目標 40/60点</span></td></tr>
+            </tbody>
+          </table>
+          <div class="papa-note mt2">物理は「エッセンス→良問の風→名問の森」の3段階が鉄板ルート。中3から先取りすることで、高2後半には東大レベルの問題に余裕をもって取り組める。</div>
+        </div>
+      </div>
     </div>
+
+    <!-- 化学 -->
+    <div class="tab-panel route" id="r-chem">
+      <div class="route-cols">
+        <div class="sapuri-card" style="background:rgba(239,68,68,.05);border-color:rgba(239,68,68,.2);">
+          <h3 style="color:var(--soc);border-color:rgba(239,68,68,.2)">スタディサプリ 化学<br><span style="font-size:.65rem;font-weight:400;color:var(--text2)">坂田先生</span></h3>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--soc)">中3〜高1前半</div>
+            <div class="sapuri-course">化学基礎（物質・結合・反応）</div>
+            <span class="sapuri-level" style="background:rgba(239,68,68,.15);color:var(--soc)">スタンダード</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--soc)">高1後半〜高2</div>
+            <div class="sapuri-course">化学（理論・有機・無機）</div>
+            <span class="sapuri-level" style="background:rgba(239,68,68,.15);color:var(--soc)">ハイレベル</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--soc)">高3</div>
+            <div class="sapuri-course">化学 総合・東大形式</div>
+            <span class="sapuri-level" style="background:rgba(239,68,68,.15);color:var(--soc)">トップレベル</span>
+          </div>
+        </div>
+        <div class="route-card">
+          <h3 style="color:var(--soc)">参考書ルート</h3>
+          <table class="route-table">
+            <thead><tr><th>時期</th><th>参考書</th><th>どこまで</th><th>完成条件</th></tr></thead>
+            <tbody>
+              <tr><td class="when">中3〜高1</td><td class="book">鎌田の理論化学の講義</td><td class="how">全体</td><td><span class="criteria">計算問題を自力で解ける</span></td></tr>
+              <tr><td class="when">高1後半</td><td class="book">鎌田の有機化学の講義</td><td class="how">全体</td><td><span class="criteria">構造決定の手順を習得</span></td></tr>
+              <tr><td class="when">高1〜高2</td><td class="book">福間の無機化学の講義</td><td class="how">全体</td><td><span class="criteria">反応式を導ける（暗記でなく）</span></td></tr>
+              <tr><td class="when">高2</td><td class="book">化学 重要問題集（数研）</td><td class="how">A問題全問・B問題7割</td><td><span class="criteria">時間内に解ける</span></td></tr>
+              <tr><td class="when">高2〜高3前半</td><td class="book">化学の新演習（三省堂）</td><td class="how">全問</td><td><span class="criteria">難問も部分点確保</span></td></tr>
+              <tr><td class="when">常時（辞書）</td><td class="book">化学の新研究（三省堂）</td><td class="how">参照のみ</td><td><span class="criteria ref">疑問を即解決できる</span></td></tr>
+              <tr><td class="when">高3</td><td class="book">東大化学25ヵ年（直近15年）</td><td class="how">全問</td><td><span class="criteria">目標 40/60点</span></td></tr>
+            </tbody>
+          </table>
+          <div class="papa-note mt2">有機化学の「構造決定」は東大の頻出テーマ。鎌田の有機をしっかり仕上げた後、新演習で東大レベルの構造決定を週1問解く習慣を作る。化学の新研究は辞書として常に手元に置く。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 国語 -->
+    <div class="tab-panel route" id="r-jpn">
+      <div class="route-cols">
+        <div class="sapuri-card" style="background:rgba(245,158,11,.05);border-color:rgba(245,158,11,.2);">
+          <h3 style="color:var(--jpn);border-color:rgba(245,158,11,.2)">スタディサプリ 国語<br><span style="font-size:.65rem;font-weight:400;color:var(--text2)">柳生先生（現代文）・岡本先生（古文・漢文）</span></h3>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--jpn)">中1〜中3</div>
+            <div class="sapuri-course">現代文基礎・古文入門</div>
+            <span class="sapuri-level" style="background:rgba(245,158,11,.15);color:var(--jpn)">スタンダード</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--jpn)">高1〜高2</div>
+            <div class="sapuri-course">現代文・古文・漢文</div>
+            <span class="sapuri-level" style="background:rgba(245,158,11,.15);color:var(--jpn)">ハイレベル</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when" style="color:var(--jpn)">高3</div>
+            <div class="sapuri-course">現代文・古文・漢文 総合</div>
+            <span class="sapuri-level" style="background:rgba(245,158,11,.15);color:var(--jpn)">トップレベル</span>
+          </div>
+        </div>
+        <div class="route-card">
+          <h3 style="color:var(--jpn)">参考書ルート</h3>
+          <div class="sub-title">現代文</div>
+          <table class="route-table">
+            <thead><tr><th>時期</th><th>参考書</th><th>どこまで</th><th>完成条件</th></tr></thead>
+            <tbody>
+              <tr><td class="when">中3〜高1</td><td class="book">現代文キーワード読解（Z会）</td><td class="how">全体</td><td><span class="criteria">評論頻出語200語を理解</span></td></tr>
+              <tr><td class="when">高1〜高2</td><td class="book">現代文と格闘する（河合）</td><td class="how">全10問</td><td><span class="criteria">解説なしで記述できる</span></td></tr>
+              <tr><td class="when">高2〜高3</td><td class="book">現代文読解力の開発講座</td><td class="how">全問</td><td><span class="criteria">要旨を200字でまとめられる</span></td></tr>
+            </tbody>
+          </table>
+          <div class="sub-title">古文</div>
+          <table class="route-table">
+            <thead><tr><th>時期</th><th>参考書</th><th>どこまで</th><th>完成条件</th></tr></thead>
+            <tbody>
+              <tr><td class="when">中3〜高1</td><td class="book">富井の古典文法をはじめからていねいに</td><td class="how">全体</td><td><span class="criteria">助動詞の活用を即答</span></td></tr>
+              <tr><td class="when">高1</td><td class="book">古文単語315（桐原書店）</td><td class="how">全315語</td><td><span class="criteria">日→古・古→日 即答</span></td></tr>
+              <tr><td class="when">高1〜高2</td><td class="book">古文上達 基礎編（Z会）</td><td class="how">全問</td><td><span class="criteria">現代語訳を自力完成</span></td></tr>
+              <tr><td class="when">高2〜高3</td><td class="book">古文上達 読解と演習56（Z会）</td><td class="how">全問</td><td><span class="criteria">文脈から意味を推測できる</span></td></tr>
+            </tbody>
+          </table>
+          <div class="sub-title">漢文</div>
+          <table class="route-table">
+            <thead><tr><th>時期</th><th>参考書</th><th>どこまで</th><th>完成条件</th></tr></thead>
+            <tbody>
+              <tr><td class="when">高1</td><td class="book">ステップアップノート漢文（河合）</td><td class="how">全体</td><td><span class="criteria">句法30句を暗記</span></td></tr>
+              <tr><td class="when">高2〜高3</td><td class="book">得点奪取漢文（河合）</td><td class="how">全問</td><td><span class="criteria">書き下し＋現代語訳を自力完成</span></td></tr>
+              <tr><td class="when">高3</td><td class="book">東大国語25ヵ年（直近15年）</td><td class="how">全問</td><td><span class="criteria">目標 55/80点</span></td></tr>
+            </tbody>
+          </table>
+          <div class="papa-note mt2">古文・漢文は「得点源」として安定させるのが鉄則。現代文の記述力は東大全体の得点に直結する。毎日のAIクイズで培った語彙力が現代文読解の下地になる。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 共通テスト -->
+    <div class="tab-panel route" id="r-common">
+      <div class="route-cols">
+        <div class="sapuri-card">
+          <h3>スタディサプリ 共通テスト対策</h3>
+          <div class="sapuri-row">
+            <div class="sapuri-when">高2〜高3</div>
+            <div class="sapuri-course">地理B（系統地理・地誌）</div>
+            <span class="sapuri-level">スタンダード</span>
+          </div>
+          <div class="sapuri-row">
+            <div class="sapuri-when">高1〜高2</div>
+            <div class="sapuri-course">情報I（授業連動）</div>
+            <span class="sapuri-level">基礎</span>
+          </div>
+          <div style="margin-top:1rem;padding:.75rem;background:rgba(240,180,41,.06);border:1px solid rgba(240,180,41,.2);border-radius:8px;font-size:.75rem;color:var(--text2);">
+            <strong style="color:var(--gold)">共通テストの戦略的位置づけ：</strong><br>
+            配点は 110/550点（約20%）。二次試験（440点）が全て。
+            地理・情報は「確実に取りきる」科目として高3の夏以降に集中投下する。
+          </div>
+        </div>
+        <div class="route-card">
+          <h3 style="color:var(--gold)">参考書ルート</h3>
+          <div class="sub-title">地理B（推奨：理系的思考が活かせる）</div>
+          <table class="route-table">
+            <thead><tr><th>時期</th><th>参考書</th><th>どこまで</th><th>完成条件</th></tr></thead>
+            <tbody>
+              <tr><td class="when">高2</td><td class="book">村瀬のゼロからわかる地理B 系統地理</td><td class="how">全体</td><td><span class="criteria">地理的思考で説明できる</span></td></tr>
+              <tr><td class="when">高2〜高3</td><td class="book">村瀬のゼロからわかる地理B 地誌</td><td class="how">全体</td><td><span class="criteria">地域特徴を整理できる</span></td></tr>
+              <tr><td class="when">高3夏〜</td><td class="book">共通テスト地理B 過去問（直近5年）</td><td class="how">全問</td><td><span class="criteria">目標 85/100点</span></td></tr>
+            </tbody>
+          </table>
+          <div class="sub-title">情報I</div>
+          <table class="route-table">
+            <thead><tr><th>時期</th><th>参考書</th><th>どこまで</th><th>完成条件</th></tr></thead>
+            <tbody>
+              <tr><td class="when">高2〜高3</td><td class="book">きめる！共通テスト情報I</td><td class="how">全体</td><td><span class="criteria">出題形式を把握</span></td></tr>
+              <tr><td class="when">高3夏〜</td><td class="book">共通テスト情報I 過去問・予想問</td><td class="how">全問</td><td><span class="criteria">目標 70/100点</span></td></tr>
+            </tbody>
+          </table>
+          <div class="sub-title">共通テスト全科目 目標得点</div>
+          <table class="route-table">
+            <thead><tr><th>科目</th><th>目標</th><th>科目</th><th>目標</th></tr></thead>
+            <tbody>
+              <tr><td>国語</td><td><span class="criteria">170/200</span></td><td>物理</td><td><span class="criteria">90/100</span></td></tr>
+              <tr><td>数学I・A</td><td><span class="criteria">90/100</span></td><td>化学</td><td><span class="criteria">90/100</span></td></tr>
+              <tr><td>数学II・B・C</td><td><span class="criteria">90/100</span></td><td>地理B</td><td><span class="criteria">85/100</span></td></tr>
+              <tr><td>英語R</td><td><span class="criteria">90/100</span></td><td>情報I</td><td><span class="criteria">70/100</span></td></tr>
+              <tr><td>英語L</td><td><span class="criteria">90/100</span></td><td style="color:var(--gold);font-weight:700">合計</td><td><span class="criteria">≒855/900</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
